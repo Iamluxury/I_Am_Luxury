@@ -1,0 +1,299 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-color: #fdcce3; /* rosa bebê */
+  color: #000000f8;
+  line-height: 1.6;
+}
+
+/* Topo da página */
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #000000f8; /* rosa pink */
+  padding: 15px 30px;
+}
+
+/* Logo e título juntos */
+.logo-area {
+  display: flex;
+  align-items: center;  /* Alinha verticalmente logo e título */
+  gap: 20px;            /* Espaço entre logo e título */
+}
+
+.logo-area .logo {
+  height: 80px;         /* aumenta a logo */
+  width: 80px;          /* aumenta a logo */
+  border-radius: 50%;   /* bordas redondas */
+  object-fit: cover;
+  border: 3px solid white; /* borda mais evidente */
+}
+
+.store-name {
+  font-size: 2rem;      /* aumenta o tamanho do título */
+  color: white;
+  font-weight: bold;
+  line-height: 1;
+}
+
+/* Ícones do topo */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.icon-wrapper {
+  position: relative;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: white;
+}
+
+.badge {
+  background-color: white;
+  color: #000000f8;
+  border-radius: 50%;
+  padding: 2px 8px;
+  font-size: 0.8rem;
+  position: absolute;
+  top: -8px;
+  right: -10px;
+  font-weight: bold;
+}
+
+/* Dropdown do carrinho */
+.dropdown {
+  display: none;
+  position: absolute;
+  right: 0;
+  background: #fff;
+  width: 300px;
+  max-height: 350px;
+  overflow-y: auto;
+  border: 2px solid #000000;
+  border-radius: 12px;
+  margin-top: 10px;
+  padding: 10px;
+  list-style: none;
+  z-index: 1000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+.dropdown li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 8px 0;
+  font-size: 0.9rem;
+}
+
+/* CORREÇÃO PARA NOME E PREÇO APARECEREM */
+.dropdown li span {
+  color: #000000f8; /* texto preto */
+  font-weight: 600;
+}
+
+.mini-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  margin-right: 10px;
+  object-fit: cover;
+  border: 1px solid #ddd;
+}
+
+.remove-button {
+  background: none;
+  border: none;
+  color: red;
+  font-size: 1rem;
+  cursor: pointer;
+  margin-left: 10px;
+}
+
+.finalizar-button {
+  background-color: #000000;
+  color: white;
+  padding: 10px;
+  border: none;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+.finalizar-button:hover {
+  background-color: #000000;
+}
+
+/* Seções */
+.section {
+  padding: 40px 20px;
+  text-align: center;
+}
+
+.section h2 {
+  color: #000000f8;
+  margin-bottom: 30px;
+  font-size: 1.8rem;
+  border-bottom: 2px solid #000000;
+  display: inline-block;
+  padding-bottom: 5px;
+}
+
+/* Produtos */
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+}
+
+.block {
+  background-color: #fff;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  width: 280px;
+  padding: 20px;
+  transition: transform 0.3s ease;
+}
+
+.block:hover {
+  transform: scale(1.03);
+}
+
+.block-image {
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.block p {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 10px 0;
+}
+
+.preco {
+  display: block;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #000000;
+  margin-bottom: 10px;
+}
+
+.buy-button {
+  display: inline-block;
+  background-color: #000000;
+  color: white;
+  padding: 10px 20px;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.3s ease;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.buy-button:hover {
+  background-color: #000000;
+}
+
+/* Rodapé */
+.footer {
+  background-color: #000000f8;
+  text-align: center;
+  padding: 30px 20px;
+  color: white;
+  font-size: 1rem;
+}
+
+.footer a {
+  color: white;
+  text-decoration: underline;
+}
+
+.footer a:hover {
+  color: #fffdd0;
+}
+
+/* Responsivo */
+@media (max-width: 768px) {
+  .top-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .block {
+    width: 90%;
+  }
+
+  .dropdown {
+    width: 90%;
+    left: 5%;
+    right: auto;
+  }
+}
+
+.image-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.img-hover {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.image-container:hover .img-hover {
+  opacity: 1;
+}
+
+.image-container:hover .img-default {
+  opacity: 0;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.section {
+  flex: 1; /* Faz a seção ocupar todo o espaço disponível */
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* Rodapé fixo na parte inferior */
+.footer {
+  background-color: #000000f8;
+  text-align: center;
+  padding: 30px 20px;
+  color: white;
+  font-size: 1rem;
+  margin-top: auto; /* empurra o rodapé para baixo */
+}

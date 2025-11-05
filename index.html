@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>I Am Luxury✨</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Estilos básicos para demonstrar funcionalidade */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; background: #ffeaf4; display: flex; flex-direction: column; min-height: 100vh; }
+    .top-bar { display: flex; justify-content: space-between; align-items: center; padding: 15px; background: #000000f8; color: white; }
+    .container { display: flex; flex-wrap: wrap; gap: 20px; padding: 20px; justify-content: center; }
+    .block { background: white; border-radius: 12px; padding: 15px; text-align: center; width: 250px; }
+    .block img { width: 100%; border-radius: 10px; cursor: pointer; }
+    .buy-button { margin-top: 10px; display: inline-block; padding: 8px 15px; background: #000000f8; color: white; border: none; border-radius: 8px; cursor: pointer; }
+    .buy-button:hover { background: #000000f8; }
+    .footer { background: #000000f8; color: white; text-align: center; padding: 20px; margin-top: auto; }
+    .icons { position: relative; }
+    .badge { position: absolute; top: -8px; right: -10px; background: white; color: #000000f8; border-radius: 50%; padding: 2px 6px; font-weight: bold; font-size: 0.8rem; }
+    .dropdown { display: none; position: absolute; right: 0; background: white; border: 2px solid #000000f8; border-radius: 10px; padding: 10px; width: 300px; max-height: 350px; overflow-y: auto; z-index: 100; }
+    .dropdown li { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+    .mini-img { width: 40px; height: 40px; object-fit: cover; border-radius: 6px; margin-right: 10px; }
+    .remove-button { background: none; border: none; color: red; cursor: pointer; font-size: 1rem; }
+    .finalizar-button { width: 100%; padding: 10px; background: #000000f8; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header class="top-bar">
+  <div class="logo-area">
+    <img src="logo.jpg" alt="Logo da Loja Rosê" class="logo">
+    <h1 class="store-name">I Am Luxury✨</h1>
+  </div>
+
+  <div class="icons">
+    <div class="icon-wrapper" onclick="toggleCarrinho()">
+      🛒 <span id="carrinho-count" class="badge">0</span>
+      <ul id="dropdown-carrinho" class="dropdown"></ul>
+    </div>
+  </div>
+</header>
+
+
+  <div class="section">
+    <h2>🛍️ Nossos Produtos</h2>
+    <div class="container">
+
+      <div class="block">
+          <img src="Vestido Aura Branca frente.jpg" class="block-image trocavel" alt="Vestido Aura Branca" data-alt="Vestido Aura Branca costas.jpg">
+          <p>Vestido Aura Branca</p>
+          <small>Tamanho único 34 ao 40</small>
+          <span class="preco">R$ 190,00</span>
+          <button class="buy-button" onclick="adicionarAoCarrinhoVisivel(this)">Adicionar ao carrinho</button>
+          <a class="buy-button" href="https://wa.me/555548998656333?text=Olá! Quero comprar o Vestido Aura Branca." target="_blank">Comprar</a>
+      </div>
+
+      <div class="block">
+          <img src="Vestido Marrom Magnetico frente.jpg" class="block-image trocavel" alt="Vestido Marrom Magnetico" data-alt="Vestido Marrom Magnetico costas.jpg">
+          <p>Vestido Marrom Magnetico</p>
+          <small>Tamanho único 34 ao 40</small>
+          <span class="preco">R$ 170,00</span>
+          <button class="buy-button" onclick="adicionarAoCarrinhoVisivel(this)">Adicionar ao carrinho</button>
+          <a class="buy-button" href="https://wa.me/5548998656333?text=Olá! Quero comprar o Vestido Marrom Magnetico." target="_blank">Comprar</a>
+      </div>
+
+      <div class="block">
+          <img src="Conjunto Leticia.jpg" alt="Conjunto Leticia" class="block-image">
+          <p>Conjunto Leticia</p>
+          <small>Tamanho único 34 ao 40</small>
+          <span class="preco">R$ 170,00</span><br>
+          <button class="buy-button" onclick="adicionarAoCarrinhoVisivel(this)">Adicionar ao carrinho</button><br>
+          <a class="buy-button" href="https://wa.me/5548998656333?text=Olá! Quero comprar o Conjunto Leticia." target="_blank">Comprar</a>
+        </div>
+
+      <div class="block">
+          <img src="Body Eduarda Branco.jpg" class="block-image trocavel" alt="Body Eduarda Branco" data-alt="Body Eduarda preto.jpg">
+          <p>Body Eduarda Branco</p>
+          <small>Tamanho único</small>
+          <span class="preco">R$ 80,00</span>
+          <button class="buy-button" onclick="adicionarAoCarrinhoVisivel(this)">Adicionar ao carrinho</button>
+          <a class="buy-button" href="https://wa.me/5548998656333?text=Olá! Quero comprar o Body Eduarda." target="_blank">Comprar</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>Entre em contato:</p>
+    <p>📱 <a href="https://wa.me/5548998656333" target="_blank">WhatsApp</a> | 📸 <a href="https://instagram.com/use.rianamluxury/" target="_blank">Instagram</a></p>
+    <p>📍 São José - SC</p>
+    <p>&copy; 2025 I Am Luxury✨</p>
+  </footer>
+
+  <script>
+    let carrinho = JSON.parse(localStorage.getItem("carrinho")) || [];
+
+    // Adicionar ao carrinho pelo botão de cada bloco
+    function adicionarAoCarrinhoVisivel(botao) {
+      const bloco = botao.closest(".block");
+      const nome = bloco.querySelector("p").innerText;
+      const preco = bloco.querySelector(".preco").innerText;
+      const img = bloco.querySelector("img").src;
+      carrinho.push({ nome, preco, img });
+      salvarCarrinho();
+      atualizarCarrinho();
+    }
+
+    function salvarCarrinho() {
+      localStorage.setItem("carrinho", JSON.stringify(carrinho));
+    }
+
+    function atualizarCarrinho() {
+      const lista = document.getElementById("dropdown-carrinho");
+      lista.innerHTML = "";
+      carrinho.forEach((item, index) => {
+        const li = document.createElement("li");
+        li.innerHTML = `
+          <img src="${item.img}" class="mini-img" alt="${item.nome}">
+          <span>${item.nome} - ${item.preco}</span>
+          <button class="remove-button" onclick="removerDoCarrinho(${index})">❌</button>
+        `;
+        lista.appendChild(li);
+      });
+
+      if (carrinho.length > 0) {
+        const liFinal = document.createElement("li");
+        liFinal.innerHTML = `<button class="finalizar-button" onclick="finalizarCarrinho()">Finalizar Compra</button>`;
+        lista.appendChild(liFinal);
+      }
+
+      document.getElementById("carrinho-count").innerText = carrinho.length;
+    }
+
+    function removerDoCarrinho(index) {
+      carrinho.splice(index, 1);
+      salvarCarrinho();
+      atualizarCarrinho();
+    }
+
+    function finalizarCarrinho() {
+      if (carrinho.length === 0) { alert("Carrinho vazio!"); return; }
+      const texto = encodeURIComponent("Olá! Quero finalizar a compra dos seguintes produtos: " + carrinho.map(item => item.nome).join(", "));
+      carrinho = [];
+      salvarCarrinho();
+      atualizarCarrinho();
+      window.open("https://wa.me/5548998656333?text=" + texto, "_blank");
+    }
+
+    // Trocar imagem ao clicar
+    document.querySelectorAll(".trocavel").forEach(img => {
+      img.addEventListener("click", () => {
+        const atual = img.src;
+        const alternativo = img.getAttribute("data-alt");
+        img.setAttribute("data-alt", atual);
+        img.src = alternativo;
+      });
+    });
+
+    function toggleCarrinho() {
+      const dropdown = document.getElementById("dropdown-carrinho");
+      dropdown.style.display = dropdown.style.display === "block" ? "none" : "block";
+    }
+
+    window.onload = atualizarCarrinho;
+  </script>
+</body>
+</html>
